@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chollos Amazon 🔥</title>
+    <style>
+        body { font-family: Arial; background:#111; color:white; }
+        .header { text-align:center; padding:20px; }
+        .grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+            gap:20px;
+            padding:20px;
+        }
+        .card {
+            background:#1c1c1c;
+            padding:10px;
+            border-radius:15px;
+            transition:0.3s;
+        }
+        .card:hover { transform:scale(1.05); }
+        img { width:100%; border-radius:10px; }
+        a {
+            background:orange;
+            padding:10px;
+            display:block;
+            text-align:center;
+            margin-top:10px;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+        .filtros {
+            text-align:center;
+        }
+        button {
+            margin:5px;
+            padding:10px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🔥 Mejores Ofertas Amazon</h1>
+</div>
+
+<div class="filtros">
+    <button onclick="cargar()">Todas</button>
+    <button onclick="cargar('zapatillas')">Zapatillas</button>
+    <button onclick="cargar('tecnologia')">Tecnología</button>
+</div>
+
+<div class="grid" id="productos"></div>
+
+<script>
+function cargar(cat="") {
+    let url = "http://localhost:5000/api/ofertas";
+    if(cat) url += "?categoria=" + cat;
+
+    fetch(url)
+    .then(res => res.json())
+    .then(data => {
+        let cont = document.getElementById("productos");
+        cont.innerHTML = "";
+
+        data.forEach(p => {
+            cont.innerHTML += `
+                <div class="card">
+                    <img src="${p.imagen}">
+                    <h3>${p.nombre}</h3>
+                    <p>${p.precio}</p>
+                    <a href="${p.link}" target="_blank">VER OFERTA</a>
+                </div>
+            `;
+        });
+    });
+}
+
+cargar();
+</script>
+
+</body>
+</html>
